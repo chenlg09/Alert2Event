@@ -1,0 +1,349 @@
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.7 [en] (X11; U; SunOS 5.6 sun4u) [Netscape]">
+   <title>LLS_DDOS_1.0</title>
+</head>
+<body bgcolor="#FFFFFF">
+&nbsp;
+<center><table BORDER=0 WIDTH="640" >
+<caption>&nbsp;</caption>
+ 
+<tr>
+<td WIDTH="150"><img SRC="../../../gifs/logo2.gif" ></td>
+ 
+<td WIDTH="10">&nbsp;</td>
+
+<td WIDTH="423"><img src="../../../gifs/LLS_DDOS10.gif"></td>
+</tr>
+
+<tr>
+<td ALIGN=CENTER COLSPAN="3"><img SRC="../../../gifs/line.gif" height=7 width=588 align=CENTER></td>
+
+<td WIDTH="10">&nbsp;</td>
+
+<td>&nbsp;</td>
+</tr>
+
+<tr>
+<td COLSPAN="3">
+
+
+<h1>Lincoln Laboratory Scenario (DDOS), vers. 1.0</h1>
+<p>
+<h2>Overview</h2>
+<p>
+This is the first attack scenario example data set to
+be created for DARPA as a part of this effort.
+It includes a distributed denial of service attack run by a 
+novice attacker.  Future versions of this and other example
+scenarios will contain more stealthy attack versions.
+<p>
+
+
+This attack scenario is carried out over multiple network
+and audit sessions.  These sessions have been grouped 
+into 5 attack phases.
+<p>
+<b>ADVERSARY:</b>  Novice
+<p>
+<b>ADVERSARY_GOAL:</b> Install components for, and carry out, a DDOS attack
+<p>
+<b>DEFENDER:</b> Naive
+
+<p>
+<b>DESCIPTION:</b><br>
+The premise of the attack is that a relatively novice 
+adversary seeks to show his/her prowess by using a 
+scripted attack to break into a variety of 
+hosts around the Internet, install
+the components necessary to run a Distributed Denial
+of Service, and then launch a DDOS at a US government 
+site.  As a part of the attack the adversary uses the 
+Solaris sadmind exploit, a well-known Remote-To-Root 
+attack to sucessfully gain root access to three Solaris hosts
+at Eyrie Air Force Base.  These attacks suceed due
+to the relatively poor security model applied at the AFB, 
+many services, including the dangerous "sunrpc" service, 
+are proxied through the base's firewall from outside to
+inside.  The attacker is using the Mstream DDOS tool, 
+one of the less sophisticated DDOS tools.  It does not make
+use of encryption and does not offer as wide a range
+of attack options as other tools, such as TribeFloodNetwork 
+or Trinoo. An Mstream "server", the software that actually
+generates and sends the DDOS attack packets, is installed
+on each of the three victim hosts, while an Mstream "master", 
+the software that provides a user-interface and controls
+the "servers" is installed on one of the victims.
+<p>
+Click the thumbnail below for a "service plot" of the entire attack scenario.
+<p>
+<a href="./service_plot.gif">
+<img src="./service_plot.gif" height=75 width=100 border=1>
+</a>
+<p>
+This illustrates the attack as seen in the "tcpdump_inside" sensor (the sniffer on the "inside" network).
+Only attack sessions are plotted here and each phase is denoted in
+red. The X-axis is time-of-day in Eastern Standard Time and the Y-axis
+is the tcp or udp service.  The hash-marks indicate the presence of a 
+network session at that time and of that service.
+
+
+<p>
+<h2>Attack Scenario Off-Line Data</h2>
+<ul>
+	<li> Notes 
+		<ul>
+		<li>These data files span approximately 3 hours on Tuesday, 
+		7 March 2000, from 9:25am to 12:35pm.  
+		<li>Background traffic
+		is of virtually the same content and frequency as was
+		used in the 1999 datasets, therefore, those data sets
+		may be used to train for this data.  (Let us know if
+		this is not the case, and a suitable training data
+		set can be generated!)
+		<li> Changes to backgroud traffic from 1999 to the current
+		year include moving 4 hosts from the 114.0 subnet to the 113.0
+		subnet and adding the host mill (172.16.115.20) to be the 
+		Eyrie AFB Domain Name Service server as well as a recipient 
+		of telnet traffic.
+		<li>Background traffic
+		generation was started at 9am that day to allow for
+		any startup "oddities", like ARP or DNS cache population to 
+		disperse.
+		<li>The Windows NT server hume.eyrie.af.mil had a misconfiguration	
+		in the mail server, so there are numerous dns queries from hume that
+		can be ignored.  Hume played no role in the attack scenario execpt
+		in that it was probed in phases one and two.
+		<li>To download these datafiles via ftp, do the following:
+		<ul>
+ 		<li>ftp to "ideval.ll.mit.edu", login as ideval with the same password as on the website.
+ 		<li>cd to ./2000/LLS_DDOS_1.0/data_and_labeling/
+ 		<li>retrieve files as required from the subdirectories tcpdump_[dmz|inside] and audit_bsm_[mill|pascal].
+		</ul>
+		</ul>
+	<li>Tcpdump_Inside: <a href="./tcpdump_inside/LLS_DDOS_1.0-inside.dump.gz">Binary Dump File (gzipped)</a>
+	<li>Tcpdump_DMZ: <a href="./tcpdump_dmz/LLS_DDOS_1.0-dmz.dump.gz">Binary Dump File (gzipped)</a>
+	<li>Audit_BSM_Mill (Solaris 2.7): <a href="./audit_bsm_mill/20000307142426.20000307173942.mill.gz">Binary BSM File (gzipped)</a>
+	<li>Audit_BSM_Pascal (Solaris 2.5): <a href="./audit_bsm_pascal/20000307142351.20000307173819.pascal.gz">Binary BSM File (gzipped)</a>
+	<li>Mid-Level Labeling, as based on Solaris host BSM sensors, for entire scenario.
+	Each is a list of XML alerts, each of which represents a BSM "exec" record
+	that is part of the attack.
+        <ul>
+	<li><a href="./audit_bsm_mill/mid-level.xml">Mill.eyrie.af.mil</a>
+	<li><a href="./audit_bsm_pascal/mid-level.xml">Pascal.eyrie.af.mil</a>
+        </ul>
+	<li>Mid-Level Labeling, as based on Network Tcpdump sensors, by phase.
+	Each is a list of XML alerts, each of which represents a network
+	session that is part of the attack.
+        <ul>
+	<li><a href="./tcpdump_dmz/mid-level-phase-1.xml">DMZ Sniffer - Phase 1</a> 
+	<li><a href="./tcpdump_dmz/mid-level-phase-2.xml">DMZ Sniffer - Phase 2</a> 
+	<li><a href="./tcpdump_dmz/mid-level-phase-3.xml">DMZ Sniffer - Phase 3</a> 
+	<li><a href="./tcpdump_dmz/mid-level-phase-4.xml">DMZ Sniffer - Phase 4</a> 
+	<li><a href="./tcpdump_dmz/mid-level-phase-5.xml">DMZ Sniffer - Phase 5</a> 
+	<li><a href="./tcpdump_inside/mid-level-phase-1.xml">Inside Sniffer - Phase 1</a> 
+	<li><a href="./tcpdump_inside/mid-level-phase-2.xml">Inside Sniffer - Phase 2</a> 
+	<li><a href="./tcpdump_inside/mid-level-phase-3.xml">Inside Sniffer - Phase 3</a> 
+	<li><a href="./tcpdump_inside/mid-level-phase-4.xml">Inside Sniffer - Phase 4</a> 
+	<li><a href="./tcpdump_inside/mid-level-phase-5.xml">Inside Sniffer - Phase 5</a> 
+        </ul>
+	<li>Download a tar'd gzip'd file of this entire dataset <a href="LLS_DDOS_1.0.tar.gz">here</a>
+</ul>
+
+
+<p>
+<h2>Five Phases of the Attack</h2>
+
+<p>
+<b>PHASE1:</b><br>
+The adversary performs a scripted IPsweep of multiple class C
+subnets on the Air Force Base.  The following networks 
+are swept from address 1 to 254: 172.16.115.0/24, 172.16.114.0/24, 
+172.16.113.0/24, 172.16.112.0/24.
+The attacker ICMP echo-requests in this sweep and 
+listens for echo-replies to determine which hosts 
+are "up".  
+<p>
+	<ul>
+	<li>Low-Level Labeling <br>
+		<ul>
+		<li>TCPdump_Inside Labeling: <a href="./tcpdump_inside/phase-1-dump">Binary TCPDump File</a>, 
+			<a href="./tcpdump_inside/mid-level-phase-1.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_inside/phase-1.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>TCPdump_DMZ Labeling:<a href="./tcpdump_dmz/phase-1-dump">Binary TCPDump File</a>,
+			<a href="./tcpdump_dmz/mid-level-phase-1.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_dmz/phase-1.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>BSM Audit Labeling for Mill<a href="./audit_bsm_mill/phase-1-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_mill/audit_index.html">Text Praudit -l Output</a>
+		<li>BSM Audit Labeling for Pascal<a href="./audit_bsm_pascal/phase-1-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_pascal/audit_index.html">Text Praudit -l Output</a>
+		</ul>
+	</ul>
+<p>
+<b>PHASE2:</b><br>
+Those hosts that are found to be alive in the previous
+phase probed to determine which ones are configured to run the 
+"sadmind" remote administraion tool.  This will tell the 
+attacker which hosts might be vunerable to the exploit that
+he/she has.  Each host is probed, by the script, 
+using the "ping" option of the sadmind exploit program, 
+as provided on the Internet by "Cheez Whiz".  The ping 
+option makes a rpc request to the host in question, asks 
+what TCP port number to connect to for the sadmind service, 
+and then connects to the port number supplied to test to 
+see if the daemon is listening.
+<p>
+	<ul>
+	<li>Low-Level Labeling <br>
+		<ul>
+		<li>TCPdump_Inside Labeling: <a href="./tcpdump_inside/phase-2-dump">Binary TCPDump File</a>, 
+			<a href="./tcpdump_inside/mid-level-phase-2.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_inside/phase-2.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>TCPdump_DMZ Labeling:<a href="./tcpdump_dmz/phase-2-dump">Binary TCPDump File</a>,
+			<a href="./tcpdump_dmz/mid-level-phase-2.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_dmz/phase-2.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>BSM Audit Labeling for Mill<a href="./audit_bsm_mill/phase-2-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_mill/audit_index.html">Text Praudit -l Output</a>
+		<li>BSM Audit Labeling for Pascal<a href="./audit_bsm_pascal/phase-2-bsm">Binary BSM File, Segmented by time only</a>
+			<a href="./audit_bsm_pascal/audit_index.html">Text Praudit -l Output</a>
+		</ul>
+	</ul>
+<p>
+<b>PHASE3:</b><br>
+The attacker then tries to break into those hosts that 
+are found to be running the sadmind service in the 
+previous phase.  The attack script attempts the sadmind
+Remote-to-Root exploit several times against each host, 
+each time with different parameters.  Since this is a 
+remote buffer-overflow attack, the exploit code cannot
+easily determine the appropriate stack pointer value
+as in a local buffer-overflow.  Thus the adversary must
+try several different stack pointer values, each of
+which he/she has validated to work on some test machines
+available to them.  There are three stack pointer values
+attempted on each potential victim.  With each attempt, 
+the exploit tries to execute one command, as root, on 
+the remote system.  The attacker needs to execute two commands
+however, one to "cat" an entry onto the victim's /etc/passwd file
+and one to "cat" an entry onto the victim's /etc/shadow file.
+The new root user's name is 'hacker2' and hacker2's home
+directory is set to be /tmp.
+Thus, there are 6 expliot attempts on each potential victim
+host.  To test weather or not a break-in was sucessful, the
+attack script attempts a login, via telnet, as hacker2, after 
+each set of two breakin attempts. When sucessful the attackers
+script moves on to the next potential victim.
+<p>
+	<ul>
+	<li>Low-Level Labeling <br>
+		<ul>
+		<li>TCPdump_Inside Labeling: <a href="./tcpdump_inside/phase-3-dump">Binary TCPDump File</a> ,
+			<a href="./tcpdump_inside/mid-level-phase-3.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_inside/phase-3.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>TCPdump_DMZ Labeling:<a href="./tcpdump_dmz/phase-3-dump">Binary TCPDump File</a>,
+			<a href="./tcpdump_dmz/mid-level-phase-3.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_dmz/phase-3.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>BSM Audit Labeling for Mill<a href="./audit_bsm_mill/phase-3-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_mill/audit_index.html">Text Praudit -l Output</a>
+		<li>BSM Audit Labeling for Pascal<a href="./audit_bsm_pascal/phase-3-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_pascal/audit_index.html">Text Praudit -l Output</a>
+		</ul>
+	</ul>
+<p>
+<b>PHASE4:</b><br>
+Entering this phase, the attack script has built a list
+of those hosts on which it has sucessfully installed the
+'hacker2' user. These are mill (172.16.115.20), pascal (172.16.112.50), 
+and locke (172.16.112.10). For each host on this list, the script
+performs a telnet login, makes a directory on the victim
+called "/tmp/.mstream/" and uses rcp to copy the server-sol
+binary into the new directory.  This is the mstream server 
+software.  The attacker also installs a ".rhosts" file for
+themselves in /tmp, so that they can rsh in to startup the 
+binary programs.  On the first victim on the list, the attacker
+also installs the "master-sol" software, which is the mstream
+master.  After installing the software on each host, the attacker
+uses rsh to startup first the master, and then the servers.  
+as they come up, each server "registers" with the master that it
+is alive.  The master writes out a database of live servers to a
+file called "/tmp/.sr". 
+<p>
+	<ul>
+	<li>Low-Level Labeling <br>
+		<ul>
+		<li>TCPdump_Inside Labeling: <a href="./tcpdump_inside/phase-4-dump">Binary TCPDump File</a> ,
+			<a href="./tcpdump_inside/mid-level-phase-4.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_inside/phase-4.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>TCPdump_DMZ Labeling:<a href="./tcpdump_dmz/phase-4-dump">Binary TCPDump File</a>,
+			<a href="./tcpdump_dmz/mid-level-phase-4.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_dmz/phase-4.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>BSM Audit Labeling for Mill<a href="./audit_bsm_mill/phase-4-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_mill/audit_index.html">Text Praudit -l Output</a>
+		<li>BSM Audit Labeling for Pascal<a href="./audit_bsm_pascal/phase-4-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_pascal/audit_index.html">Text Praudit -l Output</a>
+		</ul>
+	</ul>
+<p>
+<b>PHASE5:</b><br>
+In the final phase, the attacker manually launches the DDOS.  This
+is peformed via a telnet login to the victim on which the master
+is running, and then, from the victim, a "telnet" to port 6723 of
+the localhost.  Port 6723/TCP is the port on which the master
+listens for connections to its user-interface.  After entering 
+a password for the user-interface, the attacker is given a prompt
+at which he/she enters two commands.  The command "servers" 
+causes the UI to list the mstream servers which have registerd
+with it and are ready to attack.  the command "mstream 131.84.1.31 5"
+causes a DDOS attack, of 5 second duration, against the given IP address
+to be launched by all three servers simulataneously.  
+The mstream DDOS consists of many, many connection requests to 
+a variety of ports on the victim.  All packets have a spoofed, random
+source IP address.  The attacker then logs out. 
+The tiny duration was chosen so that it would be possible to 
+easily distribute tcpdump and audit logs of these events -- to 
+avoid them being to large.  In real life, one might expect
+a DDOS of longer duration, several hours or more.
+<p>
+	<ul>
+	<li>Low-Level Labeling <br>
+		<ul>
+		<li>TCPdump_Inside Labeling: <a href="./tcpdump_inside/phase-5-dump">Binary TCPDump File</a> ,
+			<a href="./tcpdump_inside/mid-level-phase-5.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_inside/phase-5.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>TCPdump_DMZ Labeling:<a href="./tcpdump_dmz/phase-5-dump">Binary TCPDump File</a>,
+			<a href="./tcpdump_dmz/mid-level-phase-5.xml">IDMEF Alerts in XML</a>,
+			<a href="./tcpdump_dmz/phase-5.list">List of Sessions (1999 Listfile format)</a><br>
+		<li>BSM Audit Labeling for Mill<a href="./audit_bsm_mill/phase-5-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_mill/audit_index.html">Text Praudit -l Output</a>
+		<li>BSM Audit Labeling for Pascal<a href="./audit_bsm_pascal/phase-5-bsm">Binary BSM File, Segmented by time only</a>,
+			<a href="./audit_bsm_pascal/audit_index.html">Text Praudit -l Output</a>
+		</ul>
+	</ul>
+<p>
+</td>
+</tr>
+
+<tr>
+<td COLSPAN="3"><img SRC="./gifs/line.gif" height=7 width=588></td>
+<td>&nbsp;</td>
+<td WIDTH="423">&nbsp;</td>
+</tr>
+
+<tr>
+<td VALIGN=TOP COLSPAN="3"><b>|<a href="#top"> </a><a href="http://ideval.ll.mit.edu/index.html">Home</a>
+|&nbsp; <a href="http://www.ll.mit.edu/">Lincoln Laboratory</a> | <a href="http://www.ll.mit.edu/IST/">Information
+Systems Technology Group</a> |&nbsp;</b>
+<p><img SRC="../../..//gifs/litlogo.gif" ALT="LL Logo"  align=CENTER><b><a href="http://ideval.ll.mit.edu/Links/disclaim.html">Disclaimer</a></b>
+<br>Direct comments and questions to: <i><a href="mailto:WEBMASTER@SST.LL.MIT.EDU">webmaster@sst.ll.mit.edu</a></i>
+<br>Last modified: 24 February 2000&nbsp;
+<br>&copy; MIT Lincoln Laboratory. All rights reserved.&nbsp;</td>
+ 
+<td COLSPAN="3">&nbsp;</td>
+ 
+<td COLSPAN="3">&nbsp;</td>
+</tr>
+</table></center>
+
+</body>
+</html>
